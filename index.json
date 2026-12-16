@@ -13,7 +13,7 @@
       "trust_tier": "verified",
       "provenance": "community",
       "manifest_url": "https://raw.githubusercontent.com/HelloHQ/plugin-registry/main/plugins/com.calvinx.hello/manifest.json",
-      "manifest_hash_sha256": "91adb5d33ab1fdf2ceaa478233c5cecb20cadd4a2f47041a99644695de878ceb",
+      "manifest_hash_sha256": "350588f1a10df6e1508c0053a610e390a9d85ca79fcc49f60bd97ddeac9d645f",
       "permissions": [
         "read:portfolio_names"
       ],

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "index_sha256": "4ec8129f22f448ef348866b27f862f4217f651ee642f664ad0cc927f7e3f29de",
-  "sequence": 20,
-  "issued_at": "2026-12-16T11:34:10Z",
-  "expires_at": "2027-01-20T11:34:10Z",
+  "index_sha256": "5ed5c69fc7a9c4102b352f825215d68cc073a5d4ff9df4e622c1509d25ca1dbb",
+  "sequence": 21,
+  "issued_at": "2026-12-16T11:48:20Z",
+  "expires_at": "2027-01-20T11:48:20Z",
   "valid_author_cert_ids": [
     "author-calvin-2026-10-17",
     "author-calvin-2026-12-16"
