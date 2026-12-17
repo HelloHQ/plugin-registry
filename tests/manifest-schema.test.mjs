@@ -125,3 +125,21 @@ test("a permission may carry a short reason, and only a short string", () => {
   assert.ok(!ok(withReason("x".repeat(241))), "reason over 240 characters");
   assert.ok(!ok(withReason(42)), "reason must be a string");
 });
+
+test("report host capabilities are optional, unique and versioned", () => {
+  const report = read("../plugins/com.hellohq.report-pack/manifest.json");
+  assert.ok(ok(report), JSON.stringify(validate.errors));
+  report.required_host_capabilities = ["portfolio-valuation-coverage.v1", "report-pack-context.v1"];
+  assert.equal(ok(report), false, "capabilities need an app version");
+  report.min_app_version = "0.5.2";
+  assert.ok(ok(report), JSON.stringify(validate.errors));
+  for (const invalid of [[], ["report-pack-context"], ["report-pack-context.v1", "report-pack-context.v1"], [null]]) {
+    assert.equal(ok({ ...report, required_host_capabilities: invalid }), false);
+  }
+  for (const invalid of ["0.5", "v0.5.2", "latest", null]) {
+    assert.equal(ok({ ...report, min_app_version: invalid }), false);
+  }
+  const { required_host_capabilities, ...versionOnly } = report;
+  assert.equal(ok(versionOnly), false, "app version needs capabilities");
+  assert.equal(ok({ ...report, contributes: { actions: {} } }), false);
+});
