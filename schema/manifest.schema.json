@@ -57,6 +57,19 @@
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
+    "required_host_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}\\.v[1-9][0-9]{0,3}$" },
+      "description": "Versioned capabilities the host must support."
+    },
+    "min_app_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Minimum HelloHQ app release. min_host_version still describes the host protocol generation."
+    },
     "execution_mode": {
       "enum": ["wasm", "sidecar"],
       "default": "wasm",
@@ -233,6 +246,8 @@
     }
   },
   "dependentRequired": {
+    "required_host_capabilities": ["min_app_version"],
+    "min_app_version": ["required_host_capabilities"],
     "author_cert": ["author_cert_sig"],
     "author_cert_sig": ["author_cert"]
   },
